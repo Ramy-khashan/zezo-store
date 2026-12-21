@@ -44,9 +44,11 @@ docker compose up -d          # PostgreSQL on :5432 (or use your own)
 cp .env.example .env          # then change JWT_SECRET and ADMIN_PASSWORD
 npm install
 npm run start:dev             # http://localhost:3000/api/v1
+npm run seed                  # optional: demo catalog, customers and orders
 ```
 
 Swagger docs: http://localhost:3000/docs · The first admin is created from `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+The seed adds 32 products in 4 categories, banners, coupons, 14 orders and a demo customer: `customer@example.com` / `Customer@123`.
 
 ### 2. Admin dashboard (Angular)
 

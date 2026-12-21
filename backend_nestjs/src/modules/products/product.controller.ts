@@ -2,9 +2,8 @@ import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../common/decorators/public.decorator.js';
 import { Roles } from '../../common/decorators/roles.decorator.js';
-import { PaginationDto } from '../../common/dto/pagination.dto.js';
 import { Role } from '../../users/role.enum.js';
-import { CreateProductDto, UpdateProductDto } from './product.dto.js';
+import { CreateProductDto, ProductQueryDto, UpdateProductDto } from './product.dto.js';
 import { ProductService } from './product.service.js';
 
 @ApiTags('products')
@@ -15,8 +14,12 @@ export class ProductController {
 
   @Public()
   @Get()
-  findAll(@Query() query: PaginationDto) {
-    return this.productService.findAll(query);
+  findAll(@Query() query: ProductQueryDto) {
+    const { categoryId, featured } = query;
+    return this.productService.findAll(query, {
+      ...(categoryId ? { categoryId } : {}),
+      ...(featured ? { isFeatured: true } : {}),
+    });
   }
 
   @Public()
